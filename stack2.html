@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Labs - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        #mobile-menu {
+            display: none;
+        }
+        
+        #mobile-menu.show {
+            display: block;
+        }
+    </style>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('show');
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Left side -->
+                <div class="flex items-center space-x-8">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 3.5L2 7v6c0 5.5 3.5 10 8 11.5 4.5-1.5 8-6 8-11.5V7l-8-3.5z"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900">Tailwind Labs</span>
+                        <svg class="hidden w-4 h-4 text-gray-400 sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Desktop Navigation Links -->
+                    <div class="hidden space-x-6 lg:flex">
+                        <a href="#" class="pt-5 pb-5 font-medium text-gray-900 border-b-2 border-cyan-500">Home</a>
+                        <a href="#" class="pt-5 pb-5 text-gray-500 hover:text-gray-900">Events</a>
+                        <a href="#" class="pt-5 pb-5 text-gray-500 hover:text-gray-900">Orders</a>
+                        <a href="#" class="pt-5 pb-5 text-gray-500 hover:text-gray-900">Broadcasts</a>
+                        <a href="#" class="pt-5 pb-5 text-gray-500 hover:text-gray-900">Settings</a>
+                    </div>
+                </div>
+                
+                <!-- Right side -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Icon -->
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Notification Icon -->
+                    <button class="hidden text-gray-400 hover:text-gray-600 sm:block">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Profile -->
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-400"></div>
+                    
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 lg:hidden hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="border-t border-gray-200 lg:hidden">
+            <div class="px-4 py-2 space-y-1">
+                <a href="#" class="block px-3 py-2 font-medium text-gray-900 rounded-md bg-gray-50">Home</a>
+                <a href="#" class="block px-3 py-2 text-gray-500 rounded-md hover:text-gray-900 hover:bg-gray-50">Events</a>
+                <a href="#" class="block px-3 py-2 text-gray-500 rounded-md hover:text-gray-900 hover:bg-gray-50">Orders</a>
+                <a href="#" class="block px-3 py-2 text-gray-500 rounded-md hover:text-gray-900 hover:bg-gray-50">Broadcasts</a>
+                <a href="#" class="block px-3 py-2 text-gray-500 rounded-md hover:text-gray-900 hover:bg-gray-50">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="px-4 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <!-- Page Title with Button -->
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Home</h1>
+            <button class="px-4 py-2 text-sm font-medium text-white transition-colors bg-gray-900 rounded-md hover:bg-gray-800">
+                Download
+            </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4">
+            <!-- Revenue Card -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Revenue</h3>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="mb-1 text-3xl font-bold text-gray-900">$45,231.89</div>
+                <p class="text-sm text-green-600">+20.1% from last month</p>
+            </div>
+
+            <!-- Subscriptions Card -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Subscriptions</h3>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <div class="mb-1 text-3xl font-bold text-gray-900">+2,350</div>
+                <p class="text-sm text-green-600">+180.1% from last month</p>
+            </div>
+
+            <!-- Sales Card -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Sales</h3>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <div class="mb-1 text-3xl font-bold text-gray-900">+12,234</div>
+                <p class="text-sm text-green-600">+19% from last month</p>
+            </div>
+
+            <!-- Active Now Card -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-gray-500">Active Now</h3>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="mb-1 text-3xl font-bold text-gray-900">+573</div>
+                <p class="text-sm text-green-600">+201 since last hour</p>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-7">
+            <!-- Overview Chart -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg lg:col-span-4">
+                <h3 class="mb-6 text-lg font-semibold text-gray-900">Overview</h3>
+                
+                <!-- Simple Bar Chart Representation -->
+                <div class="space-y-4">
+                    <div class="flex items-end justify-between h-48 pb-2 border-b border-gray-200">
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 45%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Jan</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 60%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Feb</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 35%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Mar</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 75%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Apr</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 55%"></div>
+                            <span class="mt-2 text-xs text-gray-500">May</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 85%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Jun</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 50%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Jul</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 68%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Aug</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 42%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Sep</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 78%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Oct</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 62%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Nov</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1">
+                            <div class="w-full max-w-[40px] bg-gray-900 rounded-t" style="height: 90%"></div>
+                            <span class="mt-2 text-xs text-gray-500">Dec</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sales -->
+            <div class="p-6 bg-white border border-gray-200 rounded-lg lg:col-span-3">
+                <h3 class="mb-6 text-lg font-semibold text-gray-900">Recent Sales</h3>
+                <p class="mb-6 text-sm text-gray-500">You made 265 sales this month.</p>
+                
+                <div class="space-y-6">
+                    <!-- Sale Item 1 -->
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center mr-4 text-sm font-semibold text-white rounded-full w-9 h-9 bg-gradient-to-br from-blue-400 to-blue-500">
+                            OM
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 truncate">Olivia Martin</p>
+                            <p class="text-sm text-gray-500 truncate">olivia.martin@email.com</p>
+                        </div>
+                        <div class="text-sm font-semibold text-gray-900">+$1,999.00</div>
+                    </div>
+
+                    <!-- Sale Item 2 -->
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center mr-4 text-sm font-semibold text-white rounded-full w-9 h-9 bg-gradient-to-br from-purple-400 to-pink-400">
+                            JL
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 truncate">Jackson Lee</p>
+                            <p class="text-sm text-gray-500 truncate">jackson.lee@email.com</p>
+                        </div>
+                        <div class="text-sm font-semibold text-gray-900">+$39.00</div>
+                    </div>
+
+                    <!-- Sale Item 3 -->
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center mr-4 text-sm font-semibold text-white rounded-full w-9 h-9 bg-gradient-to-br from-green-400 to-emerald-500">
+                            IN
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 truncate">Isabella Nguyen</p>
+                            <p class="text-sm text-gray-500 truncate">isabella.nguyen@email.com</p>
+                        </div>
+                        <div class="text-sm font-semibold text-gray-900">+$299.00</div>
+                    </div>
+
+                    <!-- Sale Item 4 -->
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center mr-4 text-sm font-semibold text-white rounded-full w-9 h-9 bg-gradient-to-br from-orange-400 to-red-400">
+                            WK
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 truncate">William Kim</p>
+                            <p class="text-sm text-gray-500 truncate">will@email.com</p>
+                        </div>
+                        <div class="text-sm font-semibold text-gray-900">+$99.00</div>
+                    </div>
+
+                    <!-- Sale Item 5 -->
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center mr-4 text-sm font-semibold text-white rounded-full w-9 h-9 bg-gradient-to-br from-cyan-400 to-blue-500">
+                            SD
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 truncate">Sofia Davis</p>
+                            <p class="text-sm text-gray-500 truncate">sofia.davis@email.com</p>
+                        </div>
+                        <div class="text-sm font-semibold text-gray-900">+$39.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

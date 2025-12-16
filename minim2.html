@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            dropdown.classList.toggle('hidden');
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown-container')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
+            }
+        });
+    </script>
+</head>
+<body class="bg-gray-50">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="fixed z-50 hidden w-64 h-full bg-white border-r border-gray-200 lg:static lg:block" id="mobile-menu">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold">Logo</h1>
+            </div>
+            <nav class="px-4 space-y-2">
+                <a href="#dashboard" class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" stroke-width="2"></rect>
+                        <rect x="14" y="3" width="7" height="7" stroke-width="2"></rect>
+                        <rect x="3" y="14" width="7" height="7" stroke-width="2"></rect>
+                        <rect x="14" y="14" width="7" height="7" stroke-width="2"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#analytics" class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="#revenue" class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Revenue
+                </a>
+                <a href="#users" class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Users
+                </a>
+                
+                <!-- Dropdown Menu -->
+                <div class="relative dropdown-container">
+                    <button onclick="toggleDropdown('forms-dropdown')" class="flex items-center justify-between w-full px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Forms
+                        </div>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="forms-dropdown" class="hidden mt-2 ml-12 space-y-1 dropdown-menu">
+                        <a href="#form-create" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">Create Form</a>
+                        <a href="#form-list" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">Form List</a>
+                        <a href="#form-submissions" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">Submissions</a>
+                    </div>
+                </div>
+                
+                <!-- Dropdown Menu 2 -->
+                <div class="relative dropdown-container">
+                    <button onclick="toggleDropdown('reports-dropdown')" class="flex items-center justify-between w-full px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                            </svg>
+                            Reports
+                        </div>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="reports-dropdown" class="hidden mt-2 ml-12 space-y-1 dropdown-menu">
+                        <a href="#sales-report" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">Sales Report</a>
+                        <a href="#user-report" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">User Report</a>
+                        <a href="#financial-report" class="block px-4 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100">Financial Report</a>
+                    </div>
+                </div>
+                
+                <a href="#settings" class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Settings
+                </a>
+                
+                <div class="pt-4 mt-4 border-t border-gray-200">
+                    <a href="#login" class="flex items-center px-4 py-3 text-red-600 rounded-lg hover:bg-red-50">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                        Logout
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden">
+            <!-- Header -->
+            <header class="px-6 py-4 bg-white border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <!-- Mobile menu button -->
+                        <button onclick="toggleMobileMenu()" class="mr-4 text-gray-600 lg:hidden hover:text-gray-900">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <h2 class="text-2xl font-semibold">Hello, Jane Doe</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="flex items-center px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            </svg>
+                            Filters
+                        </button>
+                        <button class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50">
+                            Export
+                        </button>
+                        
+                        <!-- User Profile Dropdown -->
+                        <div class="relative dropdown-container">
+                            <button onclick="toggleDropdown('user-dropdown')" class="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+                                <div class="flex items-center justify-center w-10 h-10 bg-gray-300 rounded-full">
+                                    <span class="font-medium">JD</span>
+                                </div>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="user-dropdown" class="absolute right-0 z-50 hidden w-48 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg dropdown-menu">
+                                <div class="px-4 py-3 border-b border-gray-200">
+                                    <p class="text-sm font-medium">Jane Doe</p>
+                                    <p class="text-xs text-gray-500">jane@example.com</p>
+                                </div>
+                                <a href="#profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="#settings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Settings</a>
+                                <div class="border-t border-gray-200">
+                                    <a href="#login" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-2 lg:grid-cols-4">
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-2 text-sm text-gray-600">Sales</h3>
+                        <div class="flex items-end justify-between">
+                            <p class="text-3xl font-bold">24,531</p>
+                            <span class="text-sm font-medium text-green-600">▲3,7%</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-2 text-sm text-gray-600">Customers</h3>
+                        <div class="flex items-end justify-between">
+                            <p class="text-3xl font-bold">3,812</p>
+                            <span class="text-sm font-medium text-green-600">▲6,2%</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-2 text-sm text-gray-600">Active Users</h3>
+                        <div class="flex items-end justify-between">
+                            <p class="text-3xl font-bold">18,482</p>
+                            <span class="text-sm font-medium text-green-600">▲1,5%</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-2 text-sm text-gray-600">Bounce Rate</h3>
+                        <p class="text-3xl font-bold">32,4 %</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 gap-6 mb-6 lg:grid-cols-3">
+                    <!-- New Users & Sales Report -->
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg lg:col-span-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">New Users</h3>
+                            <h3 class="text-lg font-semibold">Sales Report</h3>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="mr-8 space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 mr-3 bg-gray-300 rounded-full"></div>
+                                    <span class="font-medium">Emma Wilson</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 mr-3 bg-gray-300 rounded-full"></div>
+                                    <span class="font-medium">John Smith</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 mr-3 bg-gray-300 rounded-full"></div>
+                                    <span class="font-medium">Sarah Lee</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <svg viewBox="0 0 400 150" class="w-full">
+                                    <polyline points="20,120 70,110 120,100 170,85 220,90 270,70 320,50 370,40" 
+                                              fill="none" stroke="#1e40af" stroke-width="2"/>
+                                    <circle cx="20" cy="120" r="4" fill="#1e40af"/>
+                                    <circle cx="70" cy="110" r="4" fill="#1e40af"/>
+                                    <circle cx="120" cy="100" r="4" fill="#1e40af"/>
+                                    <circle cx="170" cy="85" r="4" fill="#1e40af"/>
+                                    <circle cx="220" cy="90" r="4" fill="#1e40af"/>
+                                    <circle cx="270" cy="70" r="4" fill="#1e40af"/>
+                                    <circle cx="320" cy="50" r="4" fill="#1e40af"/>
+                                    <circle cx="370" cy="40" r="4" fill="#1e40af"/>
+                                </svg>
+                                <div class="flex justify-between mt-2 text-xs text-gray-500">
+                                    <span>May</span>
+                                    <span>Jun</span>
+                                    <span>Jul</span>
+                                    <span>Aug</span>
+                                    <span>Sep</span>
+                                    <span>Oct</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Traffic Sources -->
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-6 text-lg font-semibold">Traffic Sources</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">Direct</span>
+                                    <span class="text-sm font-medium">60%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="h-2 bg-gray-800 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">Referral</span>
+                                    <span class="text-sm font-medium">25%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="h-2 bg-gray-800 rounded-full" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">Organic Search</span>
+                                    <span class="text-sm font-medium">15%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full">
+                                    <div class="h-2 bg-gray-800 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Section -->
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    <!-- Recent Activity Left -->
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg lg:col-span-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Recent Activity</h3>
+                            <span class="text-sm text-gray-500">Agtom4:Item ⌘</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <span class="text-sm">Aug 8 Aug 2023</span>
+                                <span class="text-sm text-gray-600">Aug 8, 22023</span>
+                                <span class="text-sm font-medium">+ 1a87%</span>
+                            </div>
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <span class="text-sm">Aug 9 Aug 2023</span>
+                                <span class="text-sm text-gray-600">Aug 9, 2023</span>
+                                <span class="text-sm font-medium">+ 256,00</span>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <span class="text-sm">Aug 8 Aug 2021</span>
+                                <span class="text-sm text-gray-600">Order 42782</span>
+                                <span class="text-sm font-medium">+ 132,00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Right -->
+                    <div class="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h3 class="mb-6 text-lg font-semibold">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <span class="text-sm">Aug 10, 2023</span>
+                                <span class="text-sm font-medium">+ $187,00</span>
+                            </div>
+                            <div class="py-3 border-b border-gray-100">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-sm font-medium">Jessica Wong</span>
+                                        <span class="ml-2 text-xs text-gray-500">Durchased</span>
+                                    </div>
+                                    <span class="text-sm font-medium">+ $256,00</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <span class="text-sm">Aug 88, 2023</span>
+                                <span class="text-sm font-medium">+ $132,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

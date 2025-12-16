@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalyst Sidebar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Mobile menu button -->
+    <div class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 text-white lg:hidden bg-zinc-950">
+        <div class="flex items-center gap-3">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 248 31" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M25.517 0C18.712 0 14.46 3.382 12.758 10.146c2.552-3.382 5.529-4.65 8.931-3.805 1.941.482 3.329 1.882 4.864 3.432 2.502 2.524 5.398 5.445 11.722 5.445 6.804 0 11.057-3.382 12.758-10.145-2.551 3.382-5.528 4.65-8.93 3.804-1.942-.482-3.33-1.882-4.865-3.431C34.736 2.92 31.841 0 25.517 0zM12.758 15.218C5.954 15.218 1.701 18.6 0 25.364c2.552-3.382 5.529-4.65 8.93-3.805 1.942.482 3.33 1.882 4.865 3.432 2.502 2.524 5.397 5.445 11.722 5.445 6.804 0 11.057-3.381 12.758-10.145-2.552 3.382-5.529 4.65-8.931 3.805-1.941-.483-3.329-1.883-4.864-3.432-2.502-2.524-5.398-5.446-11.722-5.446z"></path>
+            </svg>
+            <span class="font-semibold">Tailwind Labs</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="flex h-screen pt-16 lg:pt-0">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed top-0 z-40 flex-col hidden w-64 h-screen overflow-y-auto text-white lg:flex bg-zinc-950 lg:sticky">
+            <!-- Logo -->
+            <div class="p-4 border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <svg class="w-8 h-8 text-white" viewBox="0 0 248 31" fill="currentColor">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M25.517 0C18.712 0 14.46 3.382 12.758 10.146c2.552-3.382 5.529-4.65 8.931-3.805 1.941.482 3.329 1.882 4.864 3.432 2.502 2.524 5.398 5.445 11.722 5.445 6.804 0 11.057-3.382 12.758-10.145-2.551 3.382-5.528 4.65-8.93 3.804-1.942-.482-3.33-1.882-4.865-3.431C34.736 2.92 31.841 0 25.517 0zM12.758 15.218C5.954 15.218 1.701 18.6 0 25.364c2.552-3.382 5.529-4.65 8.93-3.805 1.942.482 3.33 1.882 4.865 3.432 2.502 2.524 5.397 5.445 11.722 5.445 6.804 0 11.057-3.381 12.758-10.145-2.552 3.382-5.529 4.65-8.931 3.805-1.941-.483-3.329-1.883-4.864-3.432-2.502-2.524-5.398-5.446-11.722-5.446z"></path>
+                    </svg>
+                    <span class="font-semibold">Tailwind Labs</span>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="p-4 border-b border-zinc-800">
+                <div class="relative">
+                    <input type="search" placeholder="Search" class="w-full py-2 pl-10 pr-4 text-sm text-white rounded-lg bg-zinc-900 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-700">
+                    <svg class="absolute w-5 h-5 transform -translate-y-1/2 left-3 top-1/2 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Inbox Badge -->
+            <div class="px-4 py-2 border-b border-zinc-800">
+                <a href="#" class="flex items-center justify-between text-sm transition-colors hover:text-zinc-300">
+                    <span>Inbox</span>
+                    <span class="bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded text-xs font-medium">6</span>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2 text-white rounded-lg bg-zinc-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Home</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Events</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Orders</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Broadcasts</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+
+                <!-- Upcoming Events Section -->
+                <div class="pt-8">
+                    <div class="px-3 mb-2">
+                        <h3 class="text-xs font-semibold tracking-wider uppercase text-zinc-500">Upcoming Events</h3>
+                    </div>
+                    <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                        Bear Hug: Live in Concert
+                    </a>
+                    <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                        Viking People
+                    </a>
+                    <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                        Six Fingers — DJ Set
+                    </a>
+                    <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                        We All Look The Same
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Footer Links -->
+            <div class="p-4 space-y-1 border-t border-zinc-800">
+                <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    Support
+                </a>
+                <a href="#" class="block px-3 py-2 text-sm transition-colors rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                    Changelog
+                </a>
+            </div>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Profile" class="w-10 h-10 rounded-full">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate">Erica</p>
+                        <p class="text-xs truncate text-zinc-400">erica@example.com</p>
+                    </div>
+                    <button class="text-zinc-400 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="sticky top-0 z-30 bg-white border-b border-zinc-200">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <h1 class="text-2xl font-bold text-zinc-900">Home</h1>
+                    <button class="lg:hidden">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Profile" class="rounded-full w-9 h-9">
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="p-6">
+                <div class="mx-auto max-w-7xl">
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4">
+                        <div class="p-6 bg-white border border-zinc-200 rounded-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-zinc-500">Total Users</h3>
+                            <p class="text-3xl font-bold text-zinc-900">2,543</p>
+                            <p class="mt-2 text-sm text-green-600">+12.5% from last month</p>
+                        </div>
+
+                        <div class="p-6 bg-white border border-zinc-200 rounded-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-zinc-500">Revenue</h3>
+                            <p class="text-3xl font-bold text-zinc-900">$45,231</p>
+                            <p class="mt-2 text-sm text-green-600">+8.2% from last month</p>
+                        </div>
+
+                        <div class="p-6 bg-white border border-zinc-200 rounded-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-zinc-500">Orders</h3>
+                            <p class="text-3xl font-bold text-zinc-900">1,234</p>
+                            <p class="mt-2 text-sm text-red-600">-3.1% from last month</p>
+                        </div>
+
+                        <div class="p-6 bg-white border border-zinc-200 rounded-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center justify-center w-12 h-12 bg-orange-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-zinc-500">Conversion Rate</h3>
+                            <p class="text-3xl font-bold text-zinc-900">3.24%</p>
+                            <p class="mt-2 text-sm text-green-600">+0.5% from last month</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="overflow-hidden bg-white border border-zinc-200 rounded-xl">
+                        <div class="px-6 py-4 border-b border-zinc-200">
+                            <h2 class="text-lg font-semibold text-zinc-900">Recent Activity</h2>
+                        </div>
+                        <div class="divide-y divide-zinc-200">
+                            <div class="px-6 py-4 transition-colors hover:bg-zinc-50">
+                                <div class="flex items-start gap-4">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop" alt="User" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <p class="text-sm text-zinc-900"><span class="font-medium">John Smith</span> placed a new order</p>
+                                        <p class="mt-1 text-xs text-zinc-500">2 minutes ago</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">New</span>
+                                </div>
+                            </div>
+                            <div class="px-6 py-4 transition-colors hover:bg-zinc-50">
+                                <div class="flex items-start gap-4">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" alt="User" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <p class="text-sm text-zinc-900"><span class="font-medium">Sarah Johnson</span> updated her profile</p>
+                                        <p class="mt-1 text-xs text-zinc-500">15 minutes ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-6 py-4 transition-colors hover:bg-zinc-50">
+                                <div class="flex items-start gap-4">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop" alt="User" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <p class="text-sm text-zinc-900"><span class="font-medium">Michael Chen</span> posted a new broadcast</p>
+                                        <p class="mt-1 text-xs text-zinc-500">1 hour ago</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Broadcast</span>
+                                </div>
+                            </div>
+                            <div class="px-6 py-4 transition-colors hover:bg-zinc-50">
+                                <div class="flex items-start gap-4">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="User" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <p class="text-sm text-zinc-900"><span class="font-medium">Erica Davis</span> created a new event</p>
+                                        <p class="mt-1 text-xs text-zinc-500">3 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-6 py-4 transition-colors hover:bg-zinc-50">
+                                <div class="flex items-start gap-4">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="User" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <p class="text-sm text-zinc-900"><span class="font-medium">David Lee</span> completed order #4521</p>
+                                        <p class="mt-1 text-xs text-zinc-500">5 hours ago</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 bg-zinc-100 text-zinc-700 text-xs font-medium rounded-full">Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('flex');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 1024) {
+                if (!sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    sidebar.classList.add('hidden');
+                    sidebar.classList.remove('flex');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
